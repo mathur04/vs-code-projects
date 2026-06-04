@@ -1,0 +1,50 @@
+[project]
+name = "mon-projet"
+version = "0.1.0"
+description = "Description courte du projet"
+readme = "README.md"
+requires-python = ">=3.12"
+authors = [
+    { name = "Matteo Hurtado", email = "matteo.hurtado04@gmail.com" }
+]
+
+# Dépendances de production
+dependencies = [
+    "numpy>=2.0",
+    "scipy>=1.13",
+    "pandas>=2.2",
+    "matplotlib>=3.9",
+]
+
+[dependency-groups]
+# Dépendances de développement (non installées en production)
+dev = [
+    "ruff>=0.6",
+    "pytest>=8.0",
+    "ipykernel>=6.29",     # pour les notebooks dans VS Code
+    "jupyter>=1.0",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = [
+    "E",    # pycodestyle errors
+    "W",    # pycodestyle warnings
+    "F",    # pyflakes
+    "I",    # isort
+    "N",    # pep8-naming
+    "UP",   # pyupgrade
+    "B",    # flake8-bugbear
+    "SIM",  # flake8-simplify
+]
+ignore = []
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+
+# Note : pas de [build-system] — uv gère ça automatiquement
+# pour un projet d'application (sans publication PyPI).

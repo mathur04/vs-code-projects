@@ -1,0 +1,34 @@
+# --- Environnements virtuels ---
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# --- Caches d'outils ---
+.ruff_cache/
+.pytest_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+
+# --- Build/dist ---
+build/
+dist/
+*.egg-info/
+
+# --- Notebooks (sorties — décommente si tu veux exclure les outputs Jupyter) ---
+# *.ipynb
+
+# --- Données locales (à ajuster selon ton workflow) ---
+data/raw/
+data/temp/
+*.tmp
+
+# --- OS ---
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# --- VS Code ---
+.vscode/*.log

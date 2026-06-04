@@ -1,0 +1,190 @@
+{
+  // ============================================================
+  //  SETTINGS VS CODE — multi-machines (Windows + macOS)
+  //  À placer dans :
+  //   - Windows : %APPDATA%\Code\User\settings.json
+  //   - macOS   : ~/Library/Application Support/Code/User/settings.json
+  //  Settings Sync se chargera de propager entre les deux.
+  // ============================================================
+
+  // --- Apparence et confort ---
+  "editor.fontSize": 14,
+  "editor.fontFamily": "'JetBrains Mono', 'Fira Code', Consolas, 'Courier New', monospace",
+  "editor.fontLigatures": true,
+  "editor.minimap.enabled": false,
+  "editor.wordWrap": "on",
+  "editor.rulers": [80, 100],
+  "editor.renderWhitespace": "boundary",
+  "editor.bracketPairColorization.enabled": true,
+  "editor.guides.bracketPairs": "active",
+  "workbench.editor.enablePreview": false,
+  "workbench.startupEditor": "none",
+  "files.autoSave": "onFocusChange",
+  "files.trimTrailingWhitespace": true,
+  "files.insertFinalNewline": true,
+
+  // --- Settings Sync ---
+  "settingsSync.ignoredExtensions": [],
+
+  // --- Exclusions pour ne pas saturer le file watcher
+  //     (important quand on travaille sur des dossiers NAS) ---
+  "files.watcherExclude": {
+    "**/.git/objects/**": true,
+    "**/.git/subtree-cache/**": true,
+    "**/node_modules/**": true,
+    "**/.venv/**": true,
+    "**/venv/**": true,
+    "**/__pycache__/**": true,
+    "**/.julia/**": true,
+    "**/build/**": true,
+    "**/dist/**": true,
+    "**/.aux/**": true,
+    "**/.pytest_cache/**": true,
+    "**/.ruff_cache/**": true,
+    "**/.mypy_cache/**": true,
+    "**/*.aux": true,
+    "**/*.fls": true,
+    "**/*.fdb_latexmk": true,
+    "**/*.synctex.gz": true,
+    "**/*.bbl": true,
+    "**/*.bcf": true,
+    "**/*.blg": true
+  },
+  "search.exclude": {
+    "**/.venv": true,
+    "**/__pycache__": true,
+    "**/node_modules": true,
+    "**/build": true,
+    "**/dist": true,
+    "**/*.aux": true,
+    "**/*.log": true,
+    "**/*.synctex.gz": true,
+    "**/.ruff_cache": true,
+    "**/.pytest_cache": true,
+    "**/.mypy_cache": true
+  },
+
+  // ============================================================
+  //  LATEX (extension LaTeX Workshop)
+  // ============================================================
+  "latex-workshop.latex.autoBuild.run": "onSave",
+  "latex-workshop.latex.autoClean.run": "onBuilt",
+  "latex-workshop.latex.clean.fileTypes": [
+    "*.aux", "*.bbl", "*.blg", "*.idx", "*.ind", "*.lof", "*.lot",
+    "*.out", "*.toc", "*.acn", "*.acr", "*.alg", "*.glg", "*.glo",
+    "*.gls", "*.ist", "*.fls", "*.log", "*.fdb_latexmk", "*.snm",
+    "*.nav", "*.bcf", "*.run.xml", "*.synctex.gz"
+  ],
+  "latex-workshop.view.pdf.viewer": "tab",
+  "latex-workshop.synctex.afterBuild.enabled": true,
+  "latex-workshop.message.error.show": true,
+  "latex-workshop.message.warning.show": false,
+  "latex-workshop.latex.recipes": [
+    {
+      "name": "latexmk (pdf)",
+      "tools": ["latexmk"]
+    },
+    {
+      "name": "latexmk (xelatex)",
+      "tools": ["latexmk-xelatex"]
+    },
+    {
+      "name": "latexmk + biber",
+      "tools": ["latexmk-biber"]
+    }
+  ],
+  "latex-workshop.latex.tools": [
+    {
+      "name": "latexmk",
+      "command": "latexmk",
+      "args": [
+        "-synctex=1",
+        "-interaction=nonstopmode",
+        "-file-line-error",
+        "-pdf",
+        "-outdir=%OUTDIR%",
+        "%DOC%"
+      ],
+      "env": {}
+    },
+    {
+      "name": "latexmk-xelatex",
+      "command": "latexmk",
+      "args": [
+        "-synctex=1",
+        "-interaction=nonstopmode",
+        "-file-line-error",
+        "-xelatex",
+        "-outdir=%OUTDIR%",
+        "%DOC%"
+      ],
+      "env": {}
+    },
+    {
+      "name": "latexmk-biber",
+      "command": "latexmk",
+      "args": [
+        "-synctex=1",
+        "-interaction=nonstopmode",
+        "-file-line-error",
+        "-pdf",
+        "-bibtex",
+        "-outdir=%OUTDIR%",
+        "%DOC%"
+      ],
+      "env": {}
+    }
+  ],
+
+  // ============================================================
+  //  PYTHON
+  // ============================================================
+  "python.terminal.activateEnvironment": true,
+  "python.analysis.typeCheckingMode": "basic",
+  "python.analysis.autoImportCompletions": true,
+  "[python]": {
+    "editor.defaultFormatter": "charliermarsh.ruff",
+    "editor.formatOnSave": true,
+    "editor.codeActionsOnSave": {
+      "source.organizeImports": "explicit",
+      "source.fixAll": "explicit"
+    }
+  },
+
+  // ============================================================
+  //  JULIA (utile dès que tu installeras l'extension)
+  // ============================================================
+  "julia.enableTelemetry": false,
+  "julia.symbolCacheDownload": true,
+  "[julia]": {
+    "editor.formatOnSave": true
+  },
+
+  // ============================================================
+  //  CORRECTEUR ORTHOGRAPHIQUE
+  // ============================================================
+  "cSpell.language": "en,fr",
+  "cSpell.enabled": true,
+  "cSpell.enableFiletypes": ["latex", "markdown", "python"],
+
+  // ============================================================
+  //  OVERRIDES PLATFORM-SPECIFIC
+  //  VS Code applique automatiquement ces blocs selon l'OS.
+  // ============================================================
+
+  // --- Windows ---
+  "terminal.integrated.defaultProfile.windows": "PowerShell",
+  "terminal.integrated.profiles.windows": {
+    "PowerShell": {
+      "source": "PowerShell",
+      "icon": "terminal-powershell"
+    },
+    "Git Bash": {
+      "source": "Git Bash"
+    }
+  },
+
+  // --- macOS ---
+  "terminal.integrated.defaultProfile.osx": "zsh",
+  "terminal.integrated.fontFamily": "'JetBrains Mono', 'Menlo', monospace"
+}

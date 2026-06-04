@@ -1,0 +1,74 @@
+\documentclass[11pt,a4paper]{article}
+
+% ============================================================
+% Packages essentiels
+% ============================================================
+\usepackage[utf8]{inputenc}      % Encodage source
+\usepackage[T1]{fontenc}         % Encodage de sortie
+\usepackage[french]{babel}       % Typographie française
+\usepackage{lmodern}             % Polices Latin Modern
+\usepackage{microtype}           % Améliore le rendu typographique
+
+% Maths
+\usepackage{amsmath, amssymb, amsthm, mathtools}
+
+% Mise en page
+\usepackage[a4paper, margin=2.5cm]{geometry}
+\usepackage{parskip}             % Paragraphes séparés par espace plutôt qu'indentation
+\usepackage{hyperref}            % Liens cliquables
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=blue!60!black,
+  urlcolor=blue!60!black
+}
+
+% Figures et tableaux
+\usepackage{graphicx}
+\usepackage{booktabs}            % Tableaux propres
+\usepackage{caption}
+
+% Bibliographie (biblatex + biber)
+\usepackage[
+  backend=biber,
+  style=numeric,
+  sorting=none
+]{biblatex}
+\addbibresource{references.bib}
+
+% ============================================================
+% Métadonnées
+% ============================================================
+\title{Titre du document}
+\author{Matteo Hurtado}
+\date{\today}
+
+% ============================================================
+\begin{document}
+
+\maketitle
+
+\section{Introduction}
+
+Bienvenue dans ton template LaTeX. Sauvegarde (\texttt{Ctrl+S} / \texttt{Cmd+S})
+pour déclencher la compilation automatique avec \texttt{latexmk}.
+
+Une équation inline : $\mathbb{E}[X] = \int_{-\infty}^{+\infty} x \, f_X(x) \, dx$.
+
+Une équation centrée :
+\begin{equation}
+  R(t) = \exp\!\left( -\int_0^t \lambda(u) \, du \right)
+  \label{eq:reliability}
+\end{equation}
+
+L'équation~\eqref{eq:reliability} donne la fonction de fiabilité en présence d'un
+taux de défaillance variable~$\lambda(t)$.
+
+\section{Une section avec une référence}
+
+Tu peux citer un ouvrage comme ceci~\cite{exemple2024}, à condition d'avoir
+ajouté l'entrée correspondante dans \texttt{references.bib}.
+
+\printbibliography
+
+\end{document}

@@ -1,0 +1,35 @@
+# --- Fichiers de compilation LaTeX ---
+build/
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.fdb_latexmk
+*.fls
+*.lof
+*.log
+*.lot
+*.out
+*.run.xml
+*.synctex.gz
+*.toc
+*.nav
+*.snm
+*.vrb
+*.idx
+*.ind
+*.ist
+*.acn
+*.acr
+*.alg
+*.glg
+*.glo
+*.gls
+
+# --- Fichiers OS ---
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# --- VS Code (cache local) ---
+.vscode/*.log
